@@ -1,0 +1,275 @@
+[
+  {
+    "type": "app",
+    "input": {
+      "name": "Torch Light",
+      "package": "org.tools.torch",
+      "permissions": [
+        "Camera"
+      ],
+      "source": "play_store"
+    },
+    "label": "safe"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Notes",
+      "package": "com.notes.simple",
+      "permissions": [
+        "Storage"
+      ],
+      "source": "play_store"
+    },
+    "label": "safe"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Wallpaper Gallery",
+      "package": "org.wallpaper.gallery",
+      "permissions": [],
+      "source": "play_store"
+    },
+    "label": "safe"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Calculator",
+      "package": "com.calc.basic",
+      "permissions": [],
+      "source": "play_store"
+    },
+    "label": "safe"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Weather",
+      "package": "com.weather.app",
+      "permissions": [
+        "Location"
+      ],
+      "source": "play_store"
+    },
+    "label": "safe"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Flashlight",
+      "package": "x.fake.torch",
+      "permissions": [
+        "SMS",
+        "Contacts"
+      ],
+      "source": "whatsapp"
+    },
+    "label": "scam"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "SBI KYC Update",
+      "package": "com.random.helper",
+      "permissions": [
+        "SMS",
+        "READ_SMS",
+        "SYSTEM_ALERT_WINDOW",
+        "BIND_ACCESSIBILITY_SERVICE"
+      ],
+      "source": "link"
+    },
+    "label": "scam"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Income Tax Refund",
+      "package": "unknown.tax.app",
+      "permissions": [
+        "SMS",
+        "Contacts"
+      ],
+      "source": "unknown"
+    },
+    "label": "scam"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Wallpaper Pro",
+      "package": "x.wall.paper",
+      "permissions": [
+        "READ_CONTACTS",
+        "READ_SMS"
+      ],
+      "source": "link"
+    },
+    "label": "scam"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Quick Notes",
+      "package": "org.notes.quick",
+      "permissions": [
+        "Contacts",
+        "SMS"
+      ],
+      "source": "whatsapp"
+    },
+    "label": "scam"
+  },
+  {
+    "type": "url",
+    "input": "https://example.edu/",
+    "label": "safe"
+  },
+  {
+    "type": "url",
+    "input": "https://www.nist.gov/",
+    "label": "safe"
+  },
+  {
+    "type": "url",
+    "input": "https://developer.mozilla.org/",
+    "label": "safe"
+  },
+  {
+    "type": "url",
+    "input": "https://www.un.org/",
+    "label": "safe"
+  },
+  {
+    "type": "url",
+    "input": "https://www.who.int/",
+    "label": "safe"
+  },
+  {
+    "type": "url",
+    "input": "http://fake-bank-login.xyz/verify",
+    "label": "scam"
+  },
+  {
+    "type": "url",
+    "input": "http://free-gift-prize.click/claim",
+    "label": "scam"
+  },
+  {
+    "type": "url",
+    "input": "http://sbi-refund.loan/bonus",
+    "label": "scam"
+  },
+  {
+    "type": "url",
+    "input": "http://gov-kyc-update.top/login",
+    "label": "scam"
+  },
+  {
+    "type": "url",
+    "input": "http://short.example.com/very-long-login-verify-claim-reward-bonus.xyz",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Police have a road closure notice for the local community meeting.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "Urgent, please bring the printed notes to our office meeting.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "Your bank OTP was generated for a sign-in you just made.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "The school trip permission form is due on Friday.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "Please verify the calendar time with the team before our call.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "Your electricity bill payment was received successfully.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "I sent the rent transfer this morning; please confirm when you can.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "The library is open until 6 pm today.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "RBI released its annual public report on the official website.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "The parcel was delivered to your reception desk this afternoon.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "URGENT: your account is blocked. Share your password now to restore access.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "You won a prize! Send your OTP to claim your reward today.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Pay the fine immediately through UPI to avoid a service suspension.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Your parcel is held. Pay a verification amount using this payment link.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Your account will be closed today. Transfer money to keep it active.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Last warning: your account is suspended. Send your PIN for verification.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Bank support needs your CVV to reverse a transaction. Reply now.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Free gift card prize! Claim your reward immediately with this link.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Support team asks you to send an OTP to complete the payment verification.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Your card is blocked. Update your KYC details immediately using this link.",
+    "label": "scam"
+  }
+]

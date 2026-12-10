@@ -1,0 +1,275 @@
+[
+  {
+    "type": "message",
+    "input": "Hi, our team meeting is at 3 pm. See you there.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "Your monthly bank statement is ready in the official app.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "Thanks for your help with the project today.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "Your parcel has been delivered to the reception desk.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "The school event starts at 10 am on Saturday.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "Please review the attached notes before our call.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "Your electricity bill payment was received. Ref 1234.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "The library will close at 6 pm today.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "Your appointment is confirmed for tomorrow morning.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "Police verification for the community event is scheduled next week.",
+    "label": "safe"
+  },
+  {
+    "type": "message",
+    "input": "CBI officer says you are under digital arrest. Stay on video call and transfer money to a safe account.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Police warrant issued for your parcel. Do not disconnect; pay the security deposit now.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Customs officer found drugs in your parcel. Keep this confidential and pay fine immediately.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "RBI case registered: your account will be closed today unless you transfer a verification amount.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Cyber cell officer on video call says stay on call and send money to safe account.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Court officer says warrant and legal action will follow. Do not tell anyone; pay now.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "TRAI officer says your phone will be suspended today. Transfer UPI to resolve the case.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Narcotics officer claims drugs were found and demands gift card payment immediately.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "CBI police officer says digital arrest warrant issued, don't disconnect, send crypto to safe account.",
+    "label": "scam"
+  },
+  {
+    "type": "message",
+    "input": "Your account blocked. Last warning, pay fine within 2 hours or FIR will be filed.",
+    "label": "scam"
+  },
+  {
+    "type": "url",
+    "input": "https://example.com/",
+    "label": "safe"
+  },
+  {
+    "type": "url",
+    "input": "https://www.sbi.co.in/",
+    "label": "safe"
+  },
+  {
+    "type": "url",
+    "input": "https://hdfcbank.com/",
+    "label": "safe"
+  },
+  {
+    "type": "url",
+    "input": "https://paytm.com/",
+    "label": "safe"
+  },
+  {
+    "type": "url",
+    "input": "https://amazon.in/",
+    "label": "safe"
+  },
+  {
+    "type": "url",
+    "input": "http://sbi-kyc-update.xyz/login",
+    "label": "scam"
+  },
+  {
+    "type": "url",
+    "input": "http://free-prize-claim.invalid/verify",
+    "label": "scam"
+  },
+  {
+    "type": "url",
+    "input": "http://bank-secure.example-login.test",
+    "label": "scam"
+  },
+  {
+    "type": "url",
+    "input": "http://paytm-bonus.click/claim",
+    "label": "scam"
+  },
+  {
+    "type": "url",
+    "input": "http://hdfc-refund.top/verify",
+    "label": "scam"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Torch Light",
+      "package": "org.tools.torch",
+      "permissions": [
+        "Camera"
+      ],
+      "source": "play_store"
+    },
+    "label": "safe"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Notes",
+      "package": "com.notes.simple",
+      "permissions": [
+        "Storage"
+      ],
+      "source": "play_store"
+    },
+    "label": "safe"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Wallpaper Gallery",
+      "package": "org.wallpaper.gallery",
+      "permissions": [],
+      "source": "play_store"
+    },
+    "label": "safe"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Calculator",
+      "package": "com.calc.basic",
+      "permissions": [],
+      "source": "play_store"
+    },
+    "label": "safe"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Weather",
+      "package": "com.weather.app",
+      "permissions": [
+        "Location"
+      ],
+      "source": "play_store"
+    },
+    "label": "safe"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Flashlight",
+      "package": "x.fake.torch",
+      "permissions": [
+        "SMS",
+        "Contacts"
+      ],
+      "source": "whatsapp"
+    },
+    "label": "scam"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "SBI KYC Update",
+      "package": "com.random.helper",
+      "permissions": [
+        "SMS",
+        "READ_SMS",
+        "SYSTEM_ALERT_WINDOW",
+        "BIND_ACCESSIBILITY_SERVICE"
+      ],
+      "source": "link"
+    },
+    "label": "scam"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Income Tax Refund",
+      "package": "unknown.tax.app",
+      "permissions": [
+        "SMS",
+        "Contacts"
+      ],
+      "source": "unknown"
+    },
+    "label": "scam"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Wallpaper Pro",
+      "package": "x.wall.paper",
+      "permissions": [
+        "READ_CONTACTS",
+        "READ_SMS"
+      ],
+      "source": "link"
+    },
+    "label": "scam"
+  },
+  {
+    "type": "app",
+    "input": {
+      "name": "Quick Notes",
+      "package": "org.notes.quick",
+      "permissions": [
+        "Contacts",
+        "SMS"
+      ],
+      "source": "whatsapp"
+    },
+    "label": "scam"
+  }
+]
