@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1530">
+  <meta name="description" content="CyberSafe helps you learn, detect and protect yourself from common cyber threats.">
+  <title>CyberSafe — Stay safe in the digital world</title>
+  <style>
+    :root {
+      --navy:#0b1530; --blue:#2563eb; --blue-dark:#1d4ed8; --cyan:#06b6d4;
+      --bg:#f5f7fb; --white:#fff; --ink:#17233e; --muted:#738099; --line:#e8edf5;
+      --green:#16a34a; --orange:#f59e0b; --red:#dc2626; --shadow:0 12px 35px rgba(27,45,82,.07);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,Poppins,"Segoe UI",sans-serif}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .icon{width:20px;height:20px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    .site-header{height:78px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+    .header-inner{width:min(1220px,calc(100% - 48px));margin:auto;display:flex;align-items:center;gap:32px}
+    .brand{display:flex;align-items:center;gap:10px;font:800 21px Inter,Poppins,"Segoe UI",sans-serif;letter-spacing:-.7px;color:var(--navy);white-space:nowrap}
+    .brand-mark{width:38px;height:38px;background:linear-gradient(145deg,#2563eb,#06b6d4);border-radius:12px;display:grid;place-items:center;color:#fff;box-shadow:0 6px 15px #2563eb38}
+    .brand-mark .icon{width:22px;height:22px}
+    .main-nav{display:flex;align-items:center;gap:24px;margin-left:auto}
+    .nav-link{color:#66728a;font-size:13px;font-weight:600;white-space:nowrap;transition:.2s}
+    .nav-link:hover,.nav-link.active{color:var(--blue)}
+    .nav-dropdown{position:relative}
+    .nav-dropdown-toggle{border:0;background:transparent;padding:0}
+    .dropdown-menu{position:absolute;right:0;top:calc(100% + 15px);width:180px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow);z-index:25}
+    .dropdown-menu a{display:block;padding:9px 10px;border-radius:7px;color:#66728a;font-size:12px;font-weight:600}
+    .dropdown-menu a:hover{background:#edf4ff;color:var(--blue)}
+    .dropdown-menu[hidden]{display:none}
+    .header-actions{display:flex;gap:10px;align-items:center}
+    .btn{border:0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;font-size:13px;font-weight:700;transition:transform .18s,background .18s,box-shadow .18s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{background:var(--blue);color:#fff;box-shadow:0 7px 17px #2563eb2c}
+    .btn-primary:hover{background:var(--blue-dark)}
+    .btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink)}
+    .btn-soft{background:#edf4ff;color:var(--blue)}
+    .btn-white{background:#fff;color:var(--navy)}
+    .btn-danger{background:#fff0f0;color:var(--red)}
+    .btn-sm{padding:9px 12px;font-size:12px}
+    .mobile-toggle{display:none;background:none;border:0;color:var(--ink);padding:8px}
+    .container{width:min(1120px,calc(100% - 48px));margin:0 auto}
+    .page{min-height:calc(100vh - 78px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#edf4ff;color:var(--blue);border-radius:999px;padding:7px 12px;font-size:11px;font-weight:700;letter-spacing:.35px}
+    .eyebrow-dot{width:7px;height:7px;background:var(--cyan);border-radius:50%}
+    h1,h2,h3,h4,p{margin-top:0}
+    h1,h2,h3,h4{font-family:Inter,Poppins,"Segoe UI",sans-serif;line-height:1.22;color:var(--navy)}
+    .section-heading{text-align:center;max-width:620px;margin:0 auto 34px}
+    .section-heading h2{font-size:30px;letter-spacing:-1px;margin:15px 0 10px}
+    .section-heading p{color:var(--muted);margin:0}
+    .hero{padding:72px 0 75px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 86% 34%,#e0f6ff 0,transparent 36%),linear-gradient(180deg,#fff 0%,#f8faff 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:34px}
+    .hero-copy h1{font-size:clamp(42px,5.3vw,64px);letter-spacing:-3.2px;margin:20px 0 15px;max-width:610px}
+    .hero-copy h1 span{color:var(--blue)}
+    .hero-copy>p{font-size:17px;color:#6b7891;max-width:480px;margin-bottom:26px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-note{display:flex;align-items:center;gap:10px;color:#77839a;font-size:12px;margin-top:27px}
+    .avatar-stack{display:flex}
+    .avatar-stack span{width:25px;height:25px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;margin-right:-6px;background:#dcecff;color:#2563eb;font-size:9px;font-weight:800}
+    .hero-art{min-height:390px;position:relative;display:grid;place-items:center}
+    .art-glow{position:absolute;width:330px;height:330px;background:#dff5ff;border-radius:50%;filter:blur(1px)}
+    .shield-illustration{width:230px;height:260px;position:relative;z-index:1;display:grid;place-items:center;clip-path:polygon(50% 0,92% 17%,88% 62%,72% 84%,50% 100%,28% 84%,12% 62%,8% 17%);background:linear-gradient(150deg,#2563eb 8%,#06b6d4 100%);box-shadow:0 30px 60px #2563eb44;color:#fff}
+    .shield-illustration:before{content:"";position:absolute;inset:14px;clip-path:polygon(50% 0,92% 17%,88% 62%,72% 84%,50% 100%,28% 84%,12% 62%,8% 17%);background:linear-gradient(145deg,#ffffff22,#ffffff08);border:1px solid #ffffff77}
+    .shield-illustration .icon{width:92px;height:92px;stroke-width:1.15;z-index:2}
+    .float-card{position:absolute;z-index:2;background:#fff;border:1px solid #edf1f8;border-radius:13px;box-shadow:var(--shadow);padding:13px 15px;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700}
+    .float-card .mini-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+    .float-card small{display:block;color:var(--muted);font-size:10px;font-weight:500}
+    .float-card.one{top:60px;left:8px}.float-card.two{right:0;top:118px}.float-card.three{left:16px;bottom:40px}
+    .mini-icon.green{background:#e8faef;color:var(--green)}.mini-icon.blue{background:#eaf1ff;color:var(--blue)}.mini-icon.cyan{background:#e7fbff;color:#0891b2}
+    .trust-row{display:flex;gap:18px;align-items:center;color:#718099;font-size:11px;margin-top:26px}
+    .trust-row strong{color:#35415b}
+    .feature-section{padding:76px 0 72px}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature-card,.card{background:#fff;border:1px solid #edf0f6;border-radius:var(--radius);box-shadow:0 5px 20px #17233e06}
+    .feature-card{padding:24px;transition:transform .2s,box-shadow .2s}
+    .feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .feature-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:19px}
+    .feature-icon.blue{background:#eaf1ff;color:var(--blue)}.feature-icon.orange{background:#fff4e5;color:#e58a00}.feature-icon.cyan{background:#e8fbff;color:#0891b2}
+    .feature-card h3{font-size:17px;margin-bottom:8px}
+    .feature-card p{color:var(--muted);font-size:13px;margin:0 0 15px}
+    .text-link{color:var(--blue);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+    .stats-section{background:var(--navy);padding:48px 0;color:#fff}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+    .stat-item{border-right:1px solid #ffffff20}.stat-item:last-child{border:0}
+    .stat-number{font:800 30px Inter,Poppins,"Segoe UI",sans-serif;color:#fff;margin-bottom:3px}
+    .stat-label{color:#b4bfd2;font-size:11px}
+    .stats-caption{text-align:center;color:#9daac0;font-size:10px;margin:22px 0 0}
+    .cta-section{padding:68px 0}
+    .cta-box{padding:40px 45px;background:linear-gradient(110deg,#1d4ed8,#0b7ac4);border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:25px;color:#fff}
+    .cta-box h2{color:#fff;font-size:26px;margin:0 0 8px}
+    .cta-box p{color:#dbeafe;margin:0;font-size:13px}
+    .site-footer{background:#081128;color:#c5cee0;padding:42px 0 20px}
+    .footer-main{display:flex;justify-content:space-between;gap:30px;padding-bottom:30px}
+    .footer-brand .brand{color:#fff}
+    .footer-brand p{max-width:330px;color:#9eabc1;font-size:12px;margin:14px 0 0}
+    .footer-links{display:flex;gap:56px}
+    .footer-column strong{display:block;color:#fff;font-size:12px;margin-bottom:12px}
+    .footer-column a{display:block;color:#aab5c8;font-size:11px;margin:7px 0}
+    .footer-bottom{border-top:1px solid #ffffff17;padding-top:16px;color:#8f9cb2;font-size:10px;display:flex;justify-content:space-between}
+
+    .app-shell{width:min(1220px,calc(100% - 48px));margin:35px auto 70px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;align-items:start}
+    .sidebar{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px 13px;position:sticky;top:98px}
+    .sidebar-label{text-transform:uppercase;letter-spacing:1px;color:#99a3b6;font-size:9px;font-weight:800;padding:12px 12px 7px}
+    .sidebar-link{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#6a7690;font-weight:600;font-size:12px;margin:2px 0}
+    .sidebar-link .icon{width:17px;height:17px}
+    .sidebar-link:hover,.sidebar-link.active{background:#edf4ff;color:var(--blue)}
+    .sidebar-promo{background:#f1f7ff;border:1px solid #e6efff;border-radius:12px;padding:13px;margin:22px 4px 3px}
+    .sidebar-promo strong{font-size:11px;display:block;color:#263a62}
+    .sidebar-promo p{font-size:10px;color:#75839d;margin:5px 0 9px}
+    .app-main{min-width:0}
+    .page-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+    .page-title-row h1{font-size:27px;letter-spacing:-1px;margin:0 0 5px}
+    .page-title-row p{margin:0;color:var(--muted);font-size:12px}
+    .welcome-banner{background:linear-gradient(110deg,#11234e,#164fa8 68%,#087eaa);border-radius:18px;padding:27px 30px;color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative;margin-bottom:20px}
+    .welcome-banner:after{content:"";position:absolute;right:60px;top:-95px;width:230px;height:230px;border:1px solid #ffffff24;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 56px #ffffff06}
+    .welcome-banner h2{color:#fff;font-size:23px;margin:0 0 7px}
+    .welcome-banner p{color:#d4e4ff;margin:0;font-size:12px}
+    .welcome-banner .btn{z-index:1}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
+    .metric-card{padding:17px 18px}
+    .metric-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+    .metric-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#edf4ff;color:var(--blue)}
+    .metric-value{font:800 22px Inter,Poppins,"Segoe UI",sans-serif;color:var(--navy)}
+    .metric-label{color:var(--muted);font-size:10px}
+    .metric-change{color:var(--green);font-size:10px;font-weight:700}
+    .dashboard-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+    .panel{padding:20px}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+    .panel-head h3{font-size:14px;margin:0}
+    .panel-head small{font-size:10px;color:var(--muted)}
+    .activity-list{display:grid;gap:13px}
+    .activity-item{display:flex;align-items:center;gap:12px}
+    .activity-item .feature-icon{width:36px;height:36px;margin:0;border-radius:11px}
+    .activity-text{font-size:11px;font-weight:700;color:#35415b;flex:1}
+    .activity-text small{display:block;color:#94a0b4;font-weight:500;font-size:9px}
+    .activity-time{font-size:9px;color:#98a3b5}
+    .progress-ring{width:116px;height:116px;border-radius:50%;background:conic-gradient(var(--blue) 0 72%,#edf1f7 72% 100%);display:grid;place-items:center;margin:5px auto 15px;position:relative}
+    .progress-ring:before{content:"";position:absolute;inset:8px;background:#fff;border-radius:50%}
+    .progress-ring span{z-index:1;font:800 25px Inter,Poppins,"Segoe UI",sans-serif;color:var(--navy)}
+    .progress-caption{text-align:center;font-size:11px;font-weight:700;color:#49566f}
+    .progress-caption small{display:block;color:var(--muted);font-weight:500;font-size:10px}
+    .tip-row{display:flex;gap:11px;align-items:flex-start;background:#f5f9ff;border-radius:12px;padding:13px;margin-top:15px}
+    .tip-row .icon{color:var(--orange)}
+    .tip-row p{font-size:11px;color:#5e6a82;margin:0}
+
+    .content-card{padding:23px;margin-bottom:17px}
+    .tab-row{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+    .tab-btn{border:1px solid var(--line);background:#fff;color:#758098;border-radius:9px;padding:9px 13px;font-size:11px;font-weight:700}
+    .tab-btn.active{background:#edf4ff;border-color:#dbe8ff;color:var(--blue)}
+    .learn-hero{display:grid;grid-template-columns:1fr 140px;gap:20px;align-items:center}
+    .learn-hero h2{font-size:21px;margin:0 0 8px}
+    .learn-hero p{font-size:12px;color:var(--muted);margin:0}
+    .learn-symbol{width:100px;height:100px;border-radius:30px;background:linear-gradient(145deg,#eaf1ff,#e3faff);color:var(--blue);display:grid;place-items:center;justify-self:center}
+    .learn-symbol .icon{width:45px;height:45px}
+    .learn-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+    .info-box{border:1px solid var(--line);border-radius:13px;padding:16px}
+    .info-box h3{font-size:13px;margin:0 0 9px;display:flex;gap:8px;align-items:center}
+    details.info-box summary{font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none}
+    details.info-box summary::-webkit-details-marker{display:none}
+    details.info-box summary:after{content:"+";margin-left:auto;color:var(--blue);font-size:17px;font-weight:500}
+    details.info-box[open] summary:after{content:"−"}
+    details.info-box summary .icon{color:var(--blue);width:17px}
+    details.info-box[open] summary{margin-bottom:10px}
+    .info-box h3 .icon{color:var(--blue);width:17px}
+    .info-box p,.info-box li{font-size:11px;color:#68758e}
+    .info-box p{margin:0}
+    .info-box ul{margin:0;padding-left:17px}
+    .info-box li{padding:3px 0}
+    .example-message{background:#f7f9fc;border-left:3px solid var(--orange);padding:13px;border-radius:0 9px 9px 0;font-size:11px;color:#526078}
+    .example-message strong{color:#253552}
+    .steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .step-card{padding:14px;border:1px solid var(--line);border-radius:12px}
+    .step-num{width:25px;height:25px;display:grid;place-items:center;background:#edf4ff;color:var(--blue);border-radius:8px;font-size:10px;font-weight:800;margin-bottom:9px}
+    .step-card strong{display:block;font-size:11px;margin-bottom:4px}
+    .step-card p{font-size:10px;color:var(--muted);margin:0}
+
+    .checker-grid{display:grid;grid-template-columns:1fr .72fr;gap:16px;align-items:start}
+    .field-label{display:block;color:#3b4862;font-weight:700;font-size:11px;margin:0 0 7px}
+    .text-input,.text-area{width:100%;border:1px solid #e1e7f0;border-radius:10px;padding:12px 13px;background:#fff;color:var(--ink);outline:0;font-size:12px;transition:border .2s,box-shadow .2s}
+    .text-input:focus,.text-area:focus{border-color:#84a9ff;box-shadow:0 0 0 3px #2563eb14}
+    .text-area{resize:vertical;min-height:112px}
+    .field-group{margin-bottom:16px}
+    .field-hint{font-size:9px;color:#929db0;margin:6px 0 0}
+    .sample-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+    .sample-chip{background:#f5f7fb;border:1px solid var(--line);border-radius:99px;color:#738099;padding:5px 9px;font-size:9px;font-weight:600}
+    .sample-chip:hover{color:var(--blue);border-color:#bcd0ff}
+    .checker-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+    .demo-notice{display:flex;gap:10px;align-items:flex-start;background:#fff8e9;border:1px solid #ffebc1;color:#805916;border-radius:11px;padding:12px;font-size:10px;margin-bottom:15px}
+    .demo-notice .icon{width:17px;height:17px;flex:none}
+    .result-card{padding:18px;border-radius:14px;border:1px solid;margin-bottom:14px;animation:fadeIn .25s ease}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    .result-card.safe{background:#f0fbf4;border-color:#cdeed8}
+    .result-card.suspicious{background:#fff9ed;border-color:#f8e3b2}
+    .result-card.malicious{background:#fff3f3;border-color:#f4cccc}
+    .result-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+    .result-status{font:800 13px Inter,Poppins,"Segoe UI",sans-serif;letter-spacing:.35px}
+    .safe .result-status{color:var(--green)}.suspicious .result-status{color:#c27a00}.malicious .result-status{color:var(--red)}
+    .result-pill{font-size:9px;font-weight:700;padding:5px 8px;background:#ffffffa8;border-radius:99px;color:#59657b}
+    .result-card p{font-size:11px;color:#5c6980;margin:8px 0}
+    .result-card ul{margin:8px 0 0;padding-left:17px;color:#5c6980;font-size:10px}
+    .empty-result{padding:27px 17px;text-align:center;border:1px dashed #dce3ee;border-radius:14px;color:#8490a4}
+    .empty-result .icon{width:33px;height:33px;color:#94a4bd;margin-bottom:8px}
+    .empty-result strong{display:block;color:#54617a;font-size:12px}
+    .empty-result p{font-size:10px;margin:5px 0 0}
+    .permission-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .permission{border:1px solid var(--line);border-radius:10px;padding:9px 10px;display:flex;align-items:center;gap:8px;font-size:10px;color:#53617a}
+    .permission input{accent-color:var(--blue)}
+    .risk-meter{height:7px;background:#edf1f6;border-radius:99px;overflow:hidden;margin:10px 0}
+    .risk-meter span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#f59e0b,#dc2626);transition:width .3s}
+    .warning-list{display:grid;gap:9px}
+    .warning-item{display:flex;align-items:flex-start;gap:9px;font-size:10px;color:#68758e}
+    .warning-item .icon{width:16px;height:16px;color:var(--orange)}
+
+    .quiz-progress{height:7px;background:#e9edf4;border-radius:10px;overflow:hidden;margin:14px 0 8px}
+    .quiz-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:inherit;transition:width .3s}
+    .quiz-meta{display:flex;justify-content:space-between;font-size:10px;color:#8792a6}
+    .question-card{padding:25px}
+    .question-number{color:var(--blue);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px}
+    .question-card h2{font-size:20px;margin:12px 0 20px}
+    .answer-list{display:grid;gap:10px}
+    .answer-option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #e6ebf2;padding:13px;border-radius:11px;color:#536079;font-size:12px;transition:.15s}
+    .answer-option:hover{border-color:#adc4ff;background:#f8faff}
+    .answer-option.selected{border-color:var(--blue);background:#eff5ff;color:#173c8c}
+    .answer-option.correct{border-color:#9cdeb1;background:#effaf2;color:#176b34}
+    .answer-option.incorrect{border-color:#efb0b0;background:#fff3f3;color:#a72d2d}
+    .answer-letter{width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#f1f4f8;color:#738099;font-size:10px;font-weight:800;flex:none}
+    .answer-explanation{background:#f4f8ff;border-radius:10px;color:#5c6e8d;padding:12px;font-size:11px;margin-top:14px}
+    .quiz-controls{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+    .quiz-result{text-align:center;padding:35px 20px}
+    .score-badge{width:125px;height:125px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--blue) 0 78%,#e9effb 78% 100%);position:relative}
+    .score-badge:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}
+    .score-badge span{z-index:1;font:800 29px Inter,Poppins,"Segoe UI",sans-serif;color:var(--navy)}
+    .quiz-result h2{font-size:24px;margin-bottom:6px}
+    .quiz-result p{color:var(--muted);font-size:12px}
+    .result-review{display:grid;gap:7px;text-align:left;max-width:520px;margin:20px auto}
+    .review-row{padding:9px 11px;background:#f7f9fc;border-radius:9px;font-size:10px;color:#536079;display:flex;gap:8px}
+    .review-row .icon{width:14px;height:14px}
+
+    .emergency-banner{background:linear-gradient(115deg,#991b1b,#dc2626);border-radius:17px;padding:22px 25px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:17px}
+    .emergency-banner h2{color:#fff;font-size:19px;margin:0 0 5px}
+    .emergency-banner p{margin:0;color:#fee2e2;font-size:11px}
+    .helpline{font:800 27px Inter,Poppins,"Segoe UI",sans-serif;color:#fff;white-space:nowrap}
+    .report-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .report-step{display:flex;gap:12px;padding:15px;border:1px solid var(--line);border-radius:13px}
+    .report-step .step-num{width:30px;height:30px;flex:none;margin:0}
+    .report-step h3{font-size:12px;margin:2px 0 5px}
+    .report-step p{font-size:10px;color:var(--muted);margin:0}
+    .checklist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
+    .checklist li{display:flex;align-items:flex-start;gap:8px;color:#637089;font-size:10px}
+    .checklist .icon{width:14px;height:14px;color:var(--green)}
+    .admin-chart{height:170px;display:flex;align-items:flex-end;gap:16px;padding:12px 5px 0;border-bottom:1px solid var(--line)}
+    .chart-col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;flex:1}
+    .chart-bars{height:130px;display:flex;align-items:flex-end;gap:5px;width:100%;justify-content:center}
+    .bar{width:min(22px,38%);border-radius:5px 5px 0 0;background:#bfd3ff}
+    .bar.alt{background:var(--blue)}
+    .chart-col small{font-size:9px;color:#8a95a8}
+    .legend{display:flex;gap:15px;justify-content:flex-end;font-size:9px;color:#7e899e;margin-top:12px}
+    .legend i{width:8px;height:8px;border-radius:2px;background:#bfd3ff;display:inline-block;margin-right:5px}
+    .legend i.alt{background:var(--blue)}
+    .activity-table{width:100%;border-collapse:collapse;font-size:10px}
+    .activity-table th{text-align:left;color:#98a2b3;font-size:9px;text-transform:uppercase;letter-spacing:.6px;padding:0 10px 10px}
+    .activity-table td{border-top:1px solid #f0f2f6;padding:11px 10px;color:#56627a}
+    .status-tag{padding:4px 7px;border-radius:99px;background:#eaf9ef;color:var(--green);font-size:9px;font-weight:700}
+    .manage-list{display:grid;gap:9px}
+    .manage-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);padding:11px 12px;border-radius:10px;font-size:10px;color:#526078}
+    .manage-item strong{display:block;color:#26334d;font-size:11px}
+    .manage-item small{color:#8b96a9;font-size:9px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#102044;color:#fff;padding:11px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:11px;z-index:50;opacity:0;pointer-events:none;transition:.25s}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .mobile-sidebar-backdrop{display:none}
+    @media(max-width:1050px){
+      .main-nav{gap:14px}.nav-link{font-size:11px}.header-inner{gap:20px}
+      .app-shell{grid-template-columns:205px minmax(0,1fr)}
+    }
+    @media(max-width:820px){
+      .main-nav{display:none;position:absolute;left:0;right:0;top:77px;background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}
+      .main-nav.open{display:flex}.nav-link{padding:10px 0;font-size:13px}
+      .nav-dropdown{width:100%}.nav-dropdown-toggle{padding:10px 0}.dropdown-menu{position:static;width:auto;box-shadow:none;border:0;background:#f7f9fc;padding:5px 12px;margin-bottom:8px}
+      .mobile-toggle{display:inline-flex}.header-actions .btn{display:none}
+      .hero-grid{grid-template-columns:1fr;gap:8px}.hero-copy{text-align:center}.hero-copy>p{margin-left:auto;margin-right:auto}
+      .hero-actions,.trust-row{justify-content:center}.hero-art{min-height:330px}
+      .feature-grid{gap:12px}.app-shell{grid-template-columns:1fr;margin-top:24px}
+      .sidebar{position:fixed;z-index:30;top:78px;bottom:0;left:-270px;width:250px;border-radius:0 16px 16px 0;transition:left .2s;overflow:auto}
+      .sidebar.open{left:0}.mobile-sidebar-backdrop.open{display:block;position:fixed;inset:78px 0 0;background:#0b153055;z-index:29}
+      .sidebar-trigger{display:inline-flex!important}
+      .dashboard-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(min-width:821px){.sidebar-trigger{display:none!important}}
+    @media(max-width:600px){
+      .header-inner,.container,.app-shell{width:calc(100% - 30px)}.site-header{height:66px}.main-nav{top:65px}
+      .brand{font-size:18px}.brand-mark{width:34px;height:34px}
+      .hero{padding:48px 0 50px}.hero-copy h1{font-size:43px;letter-spacing:-2.3px}.hero-copy>p{font-size:14px}
+      .hero-art{min-height:290px}.shield-illustration{width:180px;height:210px}.shield-illustration .icon{width:72px;height:72px}.art-glow{width:260px;height:260px}
+      .float-card.one{left:0;top:35px}.float-card.two{right:-2px;top:104px}.float-card.three{left:0;bottom:18px}
+      .feature-section{padding:55px 0}.section-heading h2{font-size:25px}.feature-grid{grid-template-columns:1fr}
+      .stats-grid{grid-template-columns:1fr 1fr;row-gap:25px}.stat-item:nth-child(2){border:0}
+      .stat-number{font-size:25px}.cta-box{padding:27px 23px;display:block}.cta-box .btn{margin-top:18px}
+      .footer-main{display:block}.footer-links{gap:28px;margin-top:28px}.footer-bottom{display:block}.footer-bottom span{display:block;margin:4px 0}
+      .page-title-row h1{font-size:23px}.app-shell{margin-top:18px}
+      .welcome-banner{padding:22px;display:block}.welcome-banner .btn{margin-top:15px}
+      .grid-4{grid-template-columns:1fr 1fr;gap:9px}.metric-card{padding:13px}
+      .dashboard-grid,.checker-grid{grid-template-columns:1fr}
+      .learn-hero{grid-template-columns:1fr}.learn-symbol{display:none}
+      .learn-columns,.steps-row{grid-template-columns:1fr}
+      .content-card,.panel,.question-card{padding:17px}
+      .report-steps{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}
+      .emergency-banner{padding:18px;display:block}.helpline{display:block;margin-top:10px}
+      .tab-row{gap:6px}.tab-btn{font-size:10px;padding:8px 10px}
+      .activity-table th:nth-child(3),.activity-table td:nth-child(3){display:none}
+      .quiz-controls .btn{padding:10px 12px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-5 5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/><path d="m19 14 1 2.5 2.5 1-2.5 1L19 21l-1-2.5-2.5-1 2.5-1 1-2.5Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.9m-1-12a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-phonecall" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.9L7.7 9.7a16 16 0 0 0 6.6 6.6l1.3-1.3a2 2 0 0 1 1.9-.6l2.8.5a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18m-2 0-.9 14H5.9L5 6m4 0V4h6v2m-5 4v6m4-6v6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6m-11 5L21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="CyberSafe home"><span class="brand-mark"><svg class="icon"><use href="#i-shield"/></svg></span>CyberSafe</a>
+      <button class="mobile-toggle" id="mobileMenu" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a class="nav-link" href="#home">Home</a><a class="nav-link" href="#awareness">Awareness</a><a class="nav-link" href="#url-checker">URL Checker</a><a class="nav-link" href="#app-checker">App Checker</a><a class="nav-link" href="#quiz">Quiz</a><a class="nav-link" href="#report">Report</a><div class="nav-dropdown"><button class="nav-link nav-dropdown-toggle" id="moreMenuToggle" aria-expanded="false" aria-haspopup="true">More⌄</button><div class="dropdown-menu" id="moreMenu" hidden><a href="#dashboard">User dashboard</a><a href="#admin">Admin demo</a></div></div>
+      </nav>
+      <div class="header-actions"><a class="btn btn-primary btn-sm" href="#dashboard">My Dashboard <svg class="icon" style="width:15px"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </header>
+  <main id="app"></main>
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark"><svg class="icon"><use href="#i-shield"/></svg></span>CyberSafe</a><p>A learning-first cybersecurity awareness platform helping everyone feel more confident and safer online.</p></div>
+        <div class="footer-links">
+          <div class="footer-column"><strong>Explore</strong><a href="#awareness">Security awareness</a><a href="#url-checker">URL checker</a><a href="#app-checker">App checker</a></div>
+          <div class="footer-column"><strong>Learn</strong><a href="#quiz">Knowledge quiz</a><a href="#report">Report cybercrime</a><a href="#admin">Admin demo</a></div>
+          <div class="footer-column"><strong>Project</strong><a href="#home">About CyberSafe</a><a href="mailto:hello@cybersafe.example">Contact placeholder</a></div>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 CyberSafe · College project demonstration</span><span>Educational prototype only · Sample statistics and simulated results</span></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="mobile-sidebar-backdrop" id="sidebarBackdrop"></div>
+  <script>
+    const icon = (name, cls = "") => `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+    const app = document.getElementById("app");
+    const quizQuestions = [
+      {q:"You receive an urgent bank message asking you to verify your account through a link. What should you do?",a:["Click the link before it expires","Reply with your account details","Open your bank's official app or type its address yourself","Forward it to friends"],correct:2,why:"Go directly to the official app or website. Urgency and unexpected links are common phishing tactics."},
+      {q:"Which is a strong warning sign that an email may be phishing?",a:["It addresses you by name","It asks you to act urgently and uses an unfamiliar link","It contains a company logo","It arrives during business hours"],correct:1,why:"Pressure to act quickly combined with an unfamiliar link is a common phishing warning sign."},
+      {q:"A caller claims you are under 'digital arrest' and must pay immediately. What is the safest response?",a:["Pay a small amount to resolve it","Stay on the video call","End contact and independently verify with authorities","Share your identity documents"],correct:2,why:"There is no legitimate 'digital arrest'. End the call and report the incident through official channels."},
+      {q:"A stranger on a video call says they are police and asks you to stay on camera. What should you do?",a:["Follow their instructions","Share your screen","End the call and contact the agency using an official number","Send a selfie for verification"],correct:2,why:"Government agencies do not conduct arrests over video calls. Verify any claim independently."},
+      {q:"Where should you download mobile applications?",a:["Links in unsolicited messages","Official app stores or the developer's verified website","Any site offering a free premium version","A file-sharing group"],correct:1,why:"Use official app stores and verify the developer before installing an app."},
+      {q:"A flashlight app requests access to your SMS and contacts. What is a sensible next step?",a:["Grant every permission","Consider whether those permissions are necessary; deny or uninstall if not","Share your PIN with the app","Ignore permissions"],correct:1,why:"Permissions should make sense for an app's purpose. Unnecessary access can expose personal information."},
+      {q:"You suspect a link is fake. How can you check it more safely?",a:["Open it in a private browser","Hover or inspect the address without opening, then visit the official site separately","Enter a fake password","Ask the sender to resend it"],correct:1,why:"Inspect the full address without opening it, and navigate to the organization through a trusted route."},
+      {q:"You have just lost money to an online scam in India. What should you do first?",a:["Delete all messages","Immediately call 1930 and contact your bank","Wait a few days","Post your bank details online"],correct:1,why:"Report financial cyber fraud promptly to helpline 1930 and alert your bank to help limit further loss."},
+      {q:"What is a one-time password (OTP) for?",a:["Sharing with a support caller","A temporary verification step that should remain private","Posting to a trusted group","Unlocking a prize"],correct:1,why:"Never disclose your OTP. Banks and legitimate support staff will not ask you to share it."},
+      {q:"An app's developer name looks slightly different from the well-known brand. What should you do?",a:["Install it and check later","Check the developer and reviews on the official store before installing","Give it all permissions","Download it from a message link"],correct:1,why:"Check the verified developer, reviews, and app details in the official store before installing."}
+    ];
+    const learning = {
+      phishing:{label:"Phishing attacks",icon:"mail",color:"blue",title:"Spot the bait before you click.",lead:"Phishing is a deceptive message designed to trick you into revealing personal information, sharing a password or opening a harmful link. It can arrive by email, text, social media or phone.",what:"A scammer pretends to be someone you trust—like your bank, delivery company or a colleague—to persuade you to take an unsafe action.",signs:["Unexpected messages that create urgency or fear","Sender address or web address with misspellings","Requests for passwords, OTPs, payment or personal details","Unexpected attachments, prizes or account warnings"],example:'<strong>Example message:</strong> “Your account will be suspended today. Verify your details now: secure-bank.example-login.com” <br><br><strong>Red flags:</strong> urgent threat, unfamiliar address and a request to verify sensitive information.',protect:["Pause. Do not rush because a message says it is urgent.","Check the sender and full link address carefully.","Never share passwords, PINs or OTPs.","Contact the organization through its official app or website."]},
+      arrest:{label:"Digital arrest scams",icon:"alert",color:"orange",title:"Real authorities don't arrest you on a video call.",lead:"A digital arrest scam is intimidation fraud. Scammers impersonate police, investigators or government officials and claim you are being investigated or detained online.",what:"The caller may use fake documents, a staged video call or frightening accusations to isolate you and pressure you into transferring money or sharing sensitive information.",signs:["Threats of immediate arrest or legal action over a call","Demands to stay on video, keep a secret or not contact family","Requests to transfer money to a so-called safe account","Pressure to reveal banking details, OTPs or identity documents"],example:'<strong>Example scenario:</strong> A caller claims a parcel contains illegal goods and shows a fake ID. They tell you not to hang up and demand a “security deposit.” <br><br><strong>Remember:</strong> These tactics are designed to frighten you into acting without checking.',protect:["End the call. Do not send money or share personal details.","Tell a trusted family member or friend immediately.","Verify independently using an official government contact.","Report cyber financial fraud by calling 1930."]},
+      apps:{label:"Malicious applications",icon:"phone",color:"cyan",title:"Think twice before granting access.",lead:"A malicious application may imitate a familiar app or hide harmful behavior. Fake APK files shared outside official stores can put your privacy and device at risk.",what:"An app can request access to parts of your device. Some access is needed for useful features; unrelated or excessive permissions deserve a closer look.",signs:["An app shared as an APK through an unsolicited message","Developer name, reviews or download source cannot be verified","A simple app demands access to SMS, contacts or microphone","Unexpected pop-ups, battery drain or unexplained data use"],example:'<strong>Example:</strong> A “wallpaper” app asks to read your SMS and contacts. Those permissions do not appear necessary for changing a wallpaper. <br><br><strong>Pause:</strong> Deny access, check the developer, or uninstall it.',protect:["Install from official app stores and verify the developer.","Read recent reviews and check when the app was updated.","Grant only permissions needed for the app's purpose.","Keep your phone and apps updated; remove apps you do not trust."]}
+    };
+    const categoryCards = [
+      {key:"phishing",title:"Phishing Awareness",desc:"Recognize fake messages, links and impersonation attempts before they catch you.",tone:"blue",icon:"mail",href:"#awareness"},
+      {key:"arrest",title:"Digital Arrest Protection",desc:"Understand intimidation tactics and what to do if a caller claims to be an authority.",tone:"orange",icon:"alert",href:"#awareness"},
+      {key:"apps",title:"Malicious App Awareness",desc:"Make safer choices about app downloads, developers and permissions.",tone:"cyan",icon:"phone",href:"#awareness"}
+    ];
+    let activeCategory = "phishing", questionIndex = 0, answers = Array(quizQuestions.length).fill(null), quizFinished = false, toastTimer;
+    function route(){return (location.hash||"#home").slice(1).split("?")[0]}
+    function featureCard(x){return `<article class="feature-card"><div class="feature-icon ${x.tone}">${icon(x.icon)}</div><h3>${x.title}</h3><p>${x.desc}</p><a class="text-link" href="${x.href}">Explore topic ${icon("arrow")}</a></article>`}
+    function footerTarget(){return document.getElementById("footer")}
+    function homePage(){return `<section class="page">
+      <div class="hero"><div class="container hero-grid"><div class="hero-copy"><span class="eyebrow"><span class="eyebrow-dot"></span> YOUR EVERYDAY CYBER SAFETY GUIDE</span><h1>Stay safe in the <span>digital world.</span></h1><p>Learn, detect and protect yourself from cyber threats—with practical guidance made for everyone.</p><div class="hero-actions"><a class="btn btn-primary" href="#awareness">Explore security ${icon("arrow")}</a><a class="btn btn-outline" href="#url-checker">${icon("link")} Check a suspicious URL</a></div><div class="trust-row"><div class="avatar-stack"><span>✓</span><span>✓</span><span>✓</span></div><span><strong>Simple, practical learning</strong> · Built for everyday internet users</span></div></div>
+      <div class="hero-art" aria-label="Illustration of digital security protection"><div class="art-glow"></div><div class="shield-illustration">${icon("shield")}</div><div class="float-card one"><span class="mini-icon green">${icon("check")}</span><span>Stay protected<small>One smart choice at a time</small></span></div><div class="float-card two"><span class="mini-icon blue">${icon("lock")}</span><span>Think before you click<small>Pause · Check · Protect</small></span></div><div class="float-card three"><span class="mini-icon cyan">${icon("eye")}</span><span>Spot the warning signs<small>Awareness is your first defense</small></span></div></div></div></div>
+      <section class="feature-section"><div class="container"><div class="section-heading"><span class="eyebrow"><span class="eyebrow-dot"></span> KNOW THE RISKS</span><h2>Small steps make a safer internet</h2><p>Build confidence by learning how common scams work and how to respond.</p></div><div class="feature-grid">${categoryCards.map(featureCard).join("")}</div></div></section>
+      <section class="stats-section"><div class="container"><div class="stats-grid"><div class="stat-item"><div class="stat-number">3</div><div class="stat-label">Core threat topics</div></div><div class="stat-item"><div class="stat-number">10</div><div class="stat-label">Knowledge check questions</div></div><div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Free learning prototype</div></div><div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label">Learn at your own pace</div></div></div><p class="stats-caption">Illustrative project figures; not live platform usage or security statistics.</p></div></section>
+      <section class="cta-section"><div class="container"><div class="cta-box"><div><h2>A safer click starts with a pause.</h2><p>Try a simulated URL check or sharpen your skills with a quick quiz.</p></div><a class="btn btn-white" href="#quiz">Take the awareness quiz ${icon("arrow")}</a></div></div></section></section>`}
+    const sideItems=[["Overview","dashboard","grid"],["Awareness","awareness","book"],["URL Checker","url-checker","link"],["App Checker","app-checker","phone"],["Knowledge Quiz","quiz","check"],["Report cybercrime","report","alert"]];
+    function sidebar(active,admin=false){let items=admin?[["Overview","admin","grid"],["Awareness content","admin-content","book"],["Quiz questions","admin-quiz","check"],["Activity & reports","admin-activity","chart"]]:sideItems;return `<aside class="sidebar" id="sidebar"><div class="sidebar-label">${admin?"Admin workspace":"Learning space"}</div>${items.map(([t,h,i])=>`<a href="#${h}" class="sidebar-link ${active===h?"active":""}" ${h.startsWith("admin-")&&h!=="admin"?'data-admin-tab="'+h+'"':''}>${icon(i)}${t}</a>`).join("")}${admin?`<div class="sidebar-promo"><strong>Demo workspace</strong><p>Changes are temporary and stay in this browser session.</p></div>`:`<div class="sidebar-promo"><strong>Learning tip</strong><p>Take a two-minute quiz to see what you already know.</p><a class="text-link" href="#quiz">Start quiz ${icon("arrow")}</a></div>`}</aside>`}
+    function shell(active,content,admin=false){return `<div class="app-shell">${sidebar(active,admin)}<section class="app-main"><button class="btn btn-outline btn-sm sidebar-trigger" id="sidebarTrigger">${icon("menu")} Menu</button>${content}</section></div>`}
+    function dashboardPage(){let content=`<div class="welcome-banner"><div><h2>Good morning, explorer 👋</h2><p>Your next step toward a safer digital life starts here.</p></div><a class="btn btn-white btn-sm" href="#awareness">Continue learning ${icon("arrow")}</a></div>
+    <div class="grid-4"><div class="card metric-card"><div class="metric-top"><span class="metric-icon">${icon("book")}</span><span class="metric-change">+1 this week</span></div><div class="metric-value">3 / 6</div><div class="metric-label">Topics explored</div></div><div class="card metric-card"><div class="metric-top"><span class="metric-icon">${icon("check")}</span><span class="metric-change">Great start</span></div><div class="metric-value">${answers.some(x=>x!==null)?Math.round(answers.reduce((n,a,i)=>n+(a===null?0:a===quizQuestions[i].correct?1:0),0)/answers.filter(x=>x!==null).length*100)+"%":"—"}</div><div class="metric-label">Quiz score</div></div><div class="card metric-card"><div class="metric-top"><span class="metric-icon">${icon("clock")}</span><span class="metric-change">This week</span></div><div class="metric-value">12 min</div><div class="metric-label">Learning time</div></div><div class="card metric-card"><div class="metric-top"><span class="metric-icon">${icon("shield")}</span><span class="metric-change">Keep it up</span></div><div class="metric-value">Beginner</div><div class="metric-label">Awareness level</div></div></div>
+    <div class="dashboard-grid"><div class="card panel"><div class="panel-head"><h3>Pick up where you left off</h3><a href="#awareness" class="text-link">View all ${icon("arrow")}</a></div><div class="activity-list"><div class="activity-item"><div class="feature-icon blue">${icon("mail")}</div><div class="activity-text">Phishing: know the warning signs<small>Awareness guide · 5 min read</small></div><span class="activity-time">Suggested</span></div><div class="activity-item"><div class="feature-icon orange">${icon("alert")}</div><div class="activity-text">Digital arrest scams<small>Safety guide · 4 min read</small></div><span class="activity-time">Suggested</span></div><div class="activity-item"><div class="feature-icon cyan">${icon("phone")}</div><div class="activity-text">Check app permissions<small>Interactive demo · 2 min</small></div><span class="activity-time">Try it</span></div></div></div>
+    <div class="card panel"><div class="panel-head"><h3>Your learning progress</h3><small>Demo overview</small></div><div class="progress-ring"><span>72%</span></div><div class="progress-caption">Keep building your awareness<small>Explore all topics to complete your learning path.</small></div><div class="tip-row">${icon("spark")}<p><strong>Tip of the day</strong><br>When a message feels urgent, pause. Verify it through an official channel before responding.</p></div></div></div>
+    <div class="card panel" style="margin-top:16px"><div class="panel-head"><h3>Recent learning activity</h3><small>Sample activity</small></div><div class="activity-list"><div class="activity-item"><div class="feature-icon blue">${icon("check")}</div><div class="activity-text">Welcome to CyberSafe<small>Your learning journey is ready</small></div><span class="activity-time">Today</span></div><div class="activity-item"><div class="feature-icon orange">${icon("book")}</div><div class="activity-text">Explore the three core threat guides<small>Phishing · Digital arrest · Malicious apps</small></div><span class="activity-time">Up next</span></div></div></div>`;
+      return shell("dashboard",`<div class="page-title-row"><div><h1>Your dashboard</h1><p>A friendly overview of your cybersecurity learning.</p></div><span class="eyebrow">${icon("spark")} LEARNING SPACE</span></div>${content}`)}
+    function awarenessPage(){let d=learning[activeCategory];let tabs=Object.keys(learning).map(k=>`<button class="tab-btn ${k===activeCategory?"active":""}" data-category="${k}">${icon(learning[k].icon)} ${learning[k].label}</button>`).join("");
+      let content=`<div class="page-title-row"><div><h1>Cybersecurity awareness</h1><p>Learn to spot common threats and make safer choices online.</p></div></div><div class="card content-card"><div class="tab-row" role="tablist">${tabs}</div><div class="learn-hero"><div><span class="eyebrow"><span class="eyebrow-dot"></span> AWARENESS GUIDE</span><h2 style="margin-top:13px">${d.title}</h2><p>${d.lead}</p></div><div class="learn-symbol">${icon(d.icon)}</div></div><div class="learn-columns"><details class="info-box" open><summary>${icon("book")} What is it?</summary><p>${d.what}</p></details><details class="info-box" open><summary>${icon("alert")} Common warning signs</summary><ul>${d.signs.map(s=>`<li>${s}</li>`).join("")}</ul></details><details class="info-box"><summary>${icon("eye")} Example to recognize</summary><div class="example-message">${d.example}</div></details><details class="info-box"><summary>${icon("shield")} How to protect yourself</summary><ul>${d.protect.map(s=>`<li>${s}</li>`).join("")}</ul></details></div><div style="margin-top:20px"><a class="btn btn-soft btn-sm" href="#quiz">Test what you learned ${icon("arrow")}</a></div></div>`;
+      return shell("awareness",content)}
+    function emptyResult(){return `<div class="empty-result" id="result"><svg class="icon"><use href="#i-search"/></svg><strong>Your demo result will appear here</strong><p>Choose an example or enter text to see a simulated learning result.</p></div>`}
+    function checkerPage(){let content=`<div class="page-title-row"><div><h1>Check before you click</h1><p>Practice spotting warning signs in suspicious links and messages.</p></div></div><div class="demo-notice">${icon("alert")}<span><strong>Learning demo only.</strong> Results are predefined examples—not a real security scan. Never enter private or sensitive information.</span></div><div class="checker-grid"><div class="card content-card"><div class="field-group"><label class="field-label" for="urlInput">Suspicious URL</label><input id="urlInput" class="text-input" type="text" placeholder="Paste a URL to explore a sample result" autocomplete="off"><p class="field-hint">Try one of the clearly fictional examples:</p><div class="sample-row"><button class="sample-chip" data-fill="urlInput" data-value="https://example.com/account">Example safe</button><button class="sample-chip" data-fill="urlInput" data-value="http://bank-secure.example-login.test">Suspicious lookalike</button><button class="sample-chip" data-fill="urlInput" data-value="http://free-prize-claim.invalid/verify">Malicious demo</button></div></div><div class="field-group"><label class="field-label" for="messageInput">Suspicious message</label><textarea id="messageInput" class="text-area" placeholder="Paste a message to explore warning signs (do not include personal data)"></textarea><div class="sample-row"><button class="sample-chip" data-fill="messageInput" data-value="Your account is safe. For this demonstration, always visit example.com directly.">Example safe</button><button class="sample-chip" data-fill="messageInput" data-value="URGENT: your account will be closed today. Verify your password at bank-secure.example-login.test">Urgent warning</button><button class="sample-chip" data-fill="messageInput" data-value="You won a prize! Send your OTP now to claim your reward.">Prize & OTP scam</button></div></div><div class="checker-actions"><button class="btn btn-primary btn-sm" id="checkUrl">${icon("link")} Check URL</button><button class="btn btn-soft btn-sm" id="analyzeMessage">${icon("mail")} Analyze message</button><button class="btn btn-outline btn-sm" id="clearChecker">${icon("trash")} Clear</button></div></div><div><div class="card content-card" style="margin-bottom:0"><div class="panel-head"><h3>Demo assessment</h3><small>Static examples</small></div><div id="result-slot">${emptyResult()}</div><p class="field-hint" style="text-align:center">Demo Result – Not a Real Security Scan</p></div></div></div>`;
+      return shell("url-checker",content)}
+    function appCheckerPage(){let content=`<div class="page-title-row"><div><h1>App risk awareness</h1><p>Explore why app sources and permissions deserve a second look.</p></div></div><div class="demo-notice">${icon("alert")}<span><strong>No file analysis.</strong> This prototype does not upload, inspect or scan APKs. Use fictional sample details only.</span></div><div class="checker-grid"><div class="card content-card"><div class="field-group"><label for="appName" class="field-label">App name</label><input class="text-input" id="appName" placeholder="e.g. Quick Notes Demo" value="Quick Notes Demo"></div><div class="field-group"><label for="packageName" class="field-label">Package name <span style="font-weight:400;color:#929db0">(optional)</span></label><input class="text-input" id="packageName" placeholder="e.g. example.demo.notes" value="example.demo.notes"></div><div class="field-group"><span class="field-label">Permissions requested in this example</span><div class="permission-grid">${["Camera","Microphone","Contacts","Location","SMS","Storage"].map((p,i)=>`<label class="permission"><input type="checkbox" class="permission-check" value="${p}" ${i===2||i===4?"checked":""}> ${p}</label>`).join("")}</div></div><div class="checker-actions"><button class="btn btn-primary btn-sm" id="analyzeApp">${icon("search")} Analyze demo app</button><button class="btn btn-outline btn-sm" id="resetApp">${icon("trash")} Reset example</button></div></div><div class="card content-card"><div class="panel-head"><h3>Sample risk assessment</h3><span class="result-pill">DEMO ONLY</span></div><div id="appResult"><div class="empty-result"><svg class="icon"><use href="#i-phone"/></svg><strong>Review permissions in context</strong><p>Click “Analyze demo app” for a simulated educational summary.</p></div></div><div class="info-box" style="margin-top:13px"><h3>${icon("alert")} Permissions aren't always bad</h3><p>Camera, microphone, contacts, location, SMS and storage may be legitimate features. Consider whether each permission makes sense for the app's purpose.</p></div></div></div><div class="card content-card" style="margin-top:16px"><div class="panel-head"><h3>Safer app habits</h3><small>Quick checklist</small></div><div class="steps-row" style="margin-top:0"><div class="step-card"><div class="step-num">01</div><strong>Choose a trusted source</strong><p>Install from official app stores and verify the developer.</p></div><div class="step-card"><div class="step-num">02</div><strong>Review access requests</strong><p>Allow only the permissions needed for the app's features.</p></div><div class="step-card"><div class="step-num">03</div><strong>Keep your device updated</strong><p>Install security updates and remove apps you don't use or trust.</p></div></div></div>`;
+      return shell("app-checker",content)}
+    function quizPage(){let content=`<div class="page-title-row"><div><h1>Cybersecurity knowledge quiz</h1><p>Ten quick questions to practice safer online habits.</p></div><span class="eyebrow">${icon("check")} ${quizQuestions.length} QUESTIONS</span></div><div class="card question-card" id="quiz-panel">${quizFinished?quizResult():quizQuestion()}</div>`;
+      return shell("quiz",content)}
+    function quizQuestion(){let q=quizQuestions[questionIndex],selected=answers[questionIndex],answered=selected!==null;return `<div class="quiz-meta"><span>Question ${questionIndex+1} of ${quizQuestions.length}</span><span>${answers.filter(a=>a!==null).length} answered</span></div><div class="quiz-progress"><span style="width:${((questionIndex+1)/quizQuestions.length)*100}%"></span></div><div class="question-number">Question ${String(questionIndex+1).padStart(2,"0")}</div><h2>${q.q}</h2><div class="answer-list">${q.a.map((a,i)=>`<button class="answer-option ${answered?(i===q.correct?"correct":i===selected?"incorrect":""):(i===selected?"selected":"")}" data-answer="${i}" ${answered?"disabled":""}><span class="answer-letter">${String.fromCharCode(65+i)}</span>${a}${answered&&i===q.correct?`<span style="margin-left:auto;color:var(--green)">${icon("check")}</span>`:""}</button>`).join("")}</div>${answered?`<div class="answer-explanation"><strong>${selected===q.correct?"Correct!":"Not quite."}</strong> ${q.why}</div>`:""}<div class="quiz-controls"><button class="btn btn-outline btn-sm" id="prevQuestion" ${questionIndex===0?"disabled":""}>← Previous</button><button class="btn btn-primary btn-sm" id="nextQuestion">${questionIndex===quizQuestions.length-1?"See results":"Next question"} ${icon("arrow")}</button></div>`}
+    function quizResult(){let score=answers.reduce((n,a,i)=>n+(a===quizQuestions[i].correct?1:0),0),pct=Math.round(score/quizQuestions.length*100);return `<div class="quiz-result"><div class="score-badge" style="background:conic-gradient(var(--blue) 0 ${pct}%,#e9effb ${pct}% 100%)"><span>${score}/${quizQuestions.length}</span></div><h2>${score>=8?"Excellent awareness!":score>=5?"Good progress!":"Keep learning!"}</h2><p>You answered ${score} of ${quizQuestions.length} questions correctly. Every question is a chance to practice a safer habit.</p><div class="result-review">${quizQuestions.map((q,i)=>`<div class="review-row">${icon(answers[i]===q.correct?"check":"alert")}<span><strong>Q${i+1} ${answers[i]===q.correct?"Correct":"Review"}:</strong> ${q.why}</span></div>`).join("")}</div><button class="btn btn-primary" id="restartQuiz">${icon("arrow")} Restart quiz</button></div>`}
+    function reportPage(){let content=`<div class="page-title-row"><div><h1>Report cybercrime</h1><p>Quick, practical guidance for reporting online financial fraud in India.</p></div></div><div class="emergency-banner"><div><h2>Lost money to cyber fraud?</h2><p>Act quickly. Call the national cyber financial fraud helpline.</p></div><div class="helpline">${icon("phonecall")} 1930</div></div><div class="card content-card"><div class="panel-head"><h3>What to do right away</h3><small>Use official channels</small></div><div class="report-steps"><div class="report-step"><span class="step-num">01</span><div><h3>Call 1930 promptly</h3><p>Report suspected cyber financial fraud as soon as possible. Share accurate details with the helpline.</p></div></div><div class="report-step"><span class="step-num">02</span><div><h3>Contact your bank or payment provider</h3><p>Use the official number in your banking app or on your card. Ask them to secure your account and report the transaction.</p></div></div><div class="report-step"><span class="step-num">03</span><div><h3>File a report online</h3><p>Use India's official National Cyber Crime Reporting Portal. Keep your acknowledgement or reference number.</p></div></div><div class="report-step"><span class="step-num">04</span><div><h3>Save evidence and follow up</h3><p>Keep messages, transaction details, screenshots and reference numbers. Do not delete potential evidence.</p></div></div></div><div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary btn-sm" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">Visit cybercrime.gov.in ${icon("external")}</a><a class="btn btn-outline btn-sm" href="tel:1930">${icon("phonecall")} Call 1930</a></div><p class="field-hint" style="margin-top:11px">External official portal link. This prototype does not submit reports or contact authorities.</p></div><div class="dashboard-grid"><div class="card content-card"><div class="panel-head"><h3>Keep these details ready</h3></div><ul class="checklist">${["Date and time of the incident","Transaction ID and amount (if applicable)","Bank, wallet or payment service details","Phone numbers, email addresses or profile links involved","Screenshots, messages and other relevant evidence","Your contact details for official follow-up"].map(t=>`<li>${icon("check")}${t}</li>`).join("")}</ul></div><div class="card content-card"><div class="panel-head"><h3>Protect yourself after a loss</h3></div><div class="warning-list"><div class="warning-item">${icon("alert")}<span>Contact your bank using a verified channel and request help securing your account.</span></div><div class="warning-item">${icon("alert")}<span>Change exposed passwords from a trusted device; enable multi-factor authentication.</span></div><div class="warning-item">${icon("alert")}<span>Do not pay “recovery agents” who promise to get your money back for a fee.</span></div><div class="warning-item">${icon("alert")}<span>Never share OTPs, PINs or remote-access codes with callers.</span></div></div></div></div>`;
+      return shell("report",content)}
+    let adminTab="admin";
+    function adminPage(){let title=adminTab==="admin-content"?"Awareness content":adminTab==="admin-quiz"?"Quiz questions":adminTab==="admin-activity"?"Activity & reports":"Admin overview";
+      let body=adminTab==="admin-content"?`<div class="card panel"><div class="panel-head"><h3>Awareness content management</h3><button class="btn btn-primary btn-sm" data-toast="Demo: new content form opened. No content was published.">+ Add topic</button></div><div class="manage-list">${Object.values(learning).map((d,i)=>`<div class="manage-item"><div><strong>${d.label}</strong><small>${i===0?5:4} minute learning guide · Demo content</small></div><button class="btn btn-outline btn-sm" data-toast="Demo: ${d.label} editor opened. Changes are not saved.">Edit</button></div>`).join("")}</div></div>`
+      :adminTab==="admin-quiz"?`<div class="card panel"><div class="panel-head"><h3>Quiz question management</h3><button class="btn btn-primary btn-sm" data-toast="Demo: question form opened. No question was saved.">+ Add question</button></div><div class="manage-list">${quizQuestions.slice(0,5).map((q,i)=>`<div class="manage-item"><div><strong>Q${i+1}. ${q.q}</strong><small>Multiple choice · Awareness quiz</small></div><button class="btn btn-outline btn-sm" data-toast="Demo: question editor opened. Changes are not saved.">Edit</button></div>`).join("")}<button class="btn btn-soft btn-sm" data-toast="Showing a sample list of 10 questions.">View all 10 sample questions</button></div></div>`
+      :adminTab==="admin-activity"?`<div class="card panel"><div class="panel-head"><h3>Sample user activity</h3><small>Illustrative only · not live analytics</small></div>${chart()}<div class="card panel" style="margin-top:18px"><div class="panel-head"><h3>Recent activity</h3><small>Sample records</small></div>${activityTable()}</div></div>`
+      :`<div class="grid-4"><div class="card metric-card"><div class="metric-top"><span class="metric-icon">${icon("users")}</span></div><div class="metric-value">248</div><div class="metric-label">Illustrative learners</div></div><div class="card metric-card"><div class="metric-top"><span class="metric-icon">${icon("book")}</span></div><div class="metric-value">12</div><div class="metric-label">Learning modules</div></div><div class="card metric-card"><div class="metric-top"><span class="metric-icon">${icon("check")}</span></div><div class="metric-value">86%</div><div class="metric-label">Sample quiz completion</div></div><div class="card metric-card"><div class="metric-top"><span class="metric-icon">${icon("chart")}</span></div><div class="metric-value">+18%</div><div class="metric-label">Illustrative engagement</div></div></div><div class="dashboard-grid"><div class="card panel"><div class="panel-head"><h3>Learning activity</h3><small>Sample weekly data</small></div>${chart()}</div><div class="card panel"><div class="panel-head"><h3>Content at a glance</h3><small>Demo management</small></div><div class="manage-list">${Object.values(learning).map(d=>`<div class="manage-item"><div><strong>${d.label}</strong><small>Published in demo</small></div><span class="status-tag">Active</span></div>`).join("")}<button class="btn btn-soft btn-sm" data-admin-tab="admin-content">Manage awareness content ${icon("arrow")}</button></div></div></div><div class="card panel" style="margin-top:16px"><div class="panel-head"><h3>Recent activity</h3><a class="text-link" href="#admin-activity">View activity ${icon("arrow")}</a></div>${activityTable()}</div>`;
+      return shell(adminTab,`<div class="page-title-row"><div><h1>${title}</h1><p>Manage the CyberSafe learning experience in this local UI demo.</p></div><span class="eyebrow">${icon("lock")} ADMIN DEMO</span></div><div class="demo-notice">${icon("alert")}<span><strong>Frontend demonstration only.</strong> No user records, analytics or changes are stored or sent to a server.</span></div>${body}`,true)}
+    function chart(){let values=[[42,62],[54,47],[71,66],[47,78],[64,56],[81,72],[67,90]];return `<div class="admin-chart">${values.map((p,i)=>`<div class="chart-col"><div class="chart-bars"><span class="bar" style="height:${p[0]}%"></span><span class="bar alt" style="height:${p[1]}%"></span></div><small>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]}</small></div>`).join("")}</div><div class="legend"><span><i></i>Content views</span><span><i class="alt"></i>Quiz starts</span></div>`}
+    function activityTable(){return `<div style="overflow:auto"><table class="activity-table"><thead><tr><th>Activity</th><th>Category</th><th>Time</th><th>Status</th></tr></thead><tbody><tr><td>Completed awareness quiz</td><td>Learning</td><td>Today, 10:42</td><td><span class="status-tag">Complete</span></td></tr><tr><td>Viewed phishing guide</td><td>Awareness</td><td>Today, 09:18</td><td><span class="status-tag">Viewed</span></td></tr><tr><td>Started app safety module</td><td>Learning</td><td>Yesterday</td><td><span class="status-tag">In progress</span></td></tr><tr><td>Visited reporting guide</td><td>Safety</td><td>Yesterday</td><td><span class="status-tag">Viewed</span></td></tr></tbody></table></div>`}
+    function showToast(message){let t=document.getElementById("toast");t.textContent=message;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2700)}
+    function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+    function render(){let r=route();document.getElementById("mainNav").classList.remove("open");document.getElementById("moreMenu").hidden=true;document.getElementById("moreMenuToggle").setAttribute("aria-expanded","false");let currentSidebar=document.getElementById("sidebar");if(currentSidebar)currentSidebar.classList.remove("open");document.getElementById("sidebarBackdrop").classList.remove("open");
+      if(["home",""].includes(r)){app.innerHTML=homePage();footerTarget().style.display="block"}
+      else if(r==="dashboard"){app.innerHTML=dashboardPage();footerTarget().style.display="block"}
+      else if(r==="awareness"){app.innerHTML=awarenessPage();footerTarget().style.display="block"}
+      else if(r==="url-checker"){app.innerHTML=checkerPage();footerTarget().style.display="block"}
+      else if(r==="app-checker"){app.innerHTML=appCheckerPage();footerTarget().style.display="block"}
+      else if(r==="quiz"){app.innerHTML=quizPage();footerTarget().style.display="block"}
+      else if(r==="report"){app.innerHTML=reportPage();footerTarget().style.display="block"}
+      else if(r==="admin"||r.startsWith("admin-")){adminTab=r==="admin"?"admin":r;app.innerHTML=adminPage();footerTarget().style.display="block"}
+      else{location.hash="#home";return}
+      document.querySelectorAll(".nav-link").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+r));
+      window.scrollTo(0,0);
+    }
+    function displayDemoResult(kind,subject){let data={
+      safe:{label:"SAFE",className:"safe",explanation:"This fictional example uses a reserved demonstration address and contains no obvious pressure tactics. This does not verify a real website or message.",indicators:["Reserved example address","No request for passwords or one-time codes","No urgent threats in this sample"],advice:"For real messages, visit the organization using its official app or a web address you type yourself."},
+      suspicious:{label:"SUSPICIOUS",className:"suspicious",explanation:"This fictional sample imitates a trusted organization and uses urgency. The wording and address are educational examples only.",indicators:["Lookalike or unfamiliar address","Urgent account warning","Encourages you to follow a link"],advice:"Do not follow the link or reply. Contact the organization through a verified channel."},
+      malicious:{label:"MALICIOUS",className:"malicious",explanation:"This fictional sample includes a common scam pattern such as asking for an OTP or promising a prize. It is not a live verdict on any real content.",indicators:["Requests an OTP or sensitive information","Unrealistic prize or reward claim","Pressures you to act immediately"],advice:"Do not share codes or payment information. Block and report the sender through the relevant service."}
+      }[kind];
+      document.getElementById("result-slot").innerHTML=`<div class="result-card ${data.className}" id="result"><div class="result-top"><span class="result-status">${data.label}</span><span class="result-pill">SIMULATED EXAMPLE</span></div><p><strong>${subject==="url"?"URL":"Message"} demo assessment</strong></p><p>${data.explanation}</p><strong style="font-size:10px">Sample indicators</strong><ul>${data.indicators.map(x=>`<li>${x}</li>`).join("")}</ul><p><strong>What to do:</strong> ${data.advice}</p></div>`;
+      showToast("Demo result shown — this was not a real security scan.");
+    }
+    function demoKind(text,type){let s=text.toLowerCase();if(/example\.com|safe|thank you|meeting/.test(s))return "safe";if(/otp|password|prize|won|claim|verify now|urgent|suspend|closed today|bank-secure|login\.test|free-/.test(s))return /otp|prize|won|claim/.test(s)?"malicious":"suspicious";return "suspicious"}
+    document.addEventListener("click",e=>{
+      let nav=e.target.closest("#mobileMenu");if(nav){document.getElementById("mainNav").classList.toggle("open");return}
+      let more=e.target.closest("#moreMenuToggle");if(more){let menu=document.getElementById("moreMenu");menu.hidden=!menu.hidden;more.setAttribute("aria-expanded",String(!menu.hidden));return}
+      if(!e.target.closest(".nav-dropdown")){document.getElementById("moreMenu").hidden=true;document.getElementById("moreMenuToggle").setAttribute("aria-expanded","false")}
+      let side=e.target.closest("#sidebarTrigger");if(side){document.getElementById("sidebar").classList.toggle("open");document.getElementById("sidebarBackdrop").classList.toggle("open");return}
+      if(e.target.closest("#sidebarBackdrop")){document.getElementById("sidebar").classList.remove("open");document.getElementById("sidebarBackdrop").classList.remove("open");return}
+      let cat=e.target.closest("[data-category]");if(cat){activeCategory=cat.dataset.category;app.innerHTML=awarenessPage();return}
+      let fill=e.target.closest("[data-fill]");if(fill){let input=document.getElementById(fill.dataset.fill);input.value=fill.dataset.value;input.focus();return}
+      if(e.target.closest("#checkUrl")){let v=document.getElementById("urlInput").value.trim();if(!v){showToast("Enter a fictional URL or choose a sample first.");return}displayDemoResult(demoKind(v,"url"),"url");return}
+      if(e.target.closest("#analyzeMessage")){let v=document.getElementById("messageInput").value.trim();if(!v){showToast("Enter a fictional message or choose a sample first.");return}displayDemoResult(demoKind(v,"message"),"message");return}
+      if(e.target.closest("#clearChecker")){document.getElementById("urlInput").value="";document.getElementById("messageInput").value="";document.getElementById("result-slot").innerHTML=emptyResult();showToast("Demo fields cleared.");return}
+      if(e.target.closest("#analyzeApp")){let perms=[...document.querySelectorAll(".permission-check:checked")].map(x=>x.value),high=perms.filter(x=>["SMS","Contacts","Microphone","Location"].includes(x)),level=high.length>=3?"Elevated":high.length?"Review":"Lower";let pct=Math.min(22+high.length*18,90),appName=escapeHtml(document.getElementById("appName").value.trim()||"Sample app");document.getElementById("appResult").innerHTML=`<div class="result-card ${high.length>=3?"malicious":high.length?"suspicious":"safe"}"><div class="result-top"><span class="result-status">${level.toUpperCase()} PERMISSION REVIEW</span><span class="result-pill">SIMULATED</span></div><p><strong>${appName}</strong> · Example permissions reviewed: ${perms.length}</p><div class="risk-meter"><span style="width:${pct}%"></span></div><p>${high.length?`This example includes ${high.join(", ")} access. Consider whether each permission fits the app's purpose.`:"No selected permissions in this example appear on the extra-review list. This does not prove an app is safe."}</p><strong style="font-size:10px">Safer next steps</strong><ul><li>Verify the developer and source before installing.</li><li>Deny permissions that are not needed for the app's function.</li><li>This is a sample review—not APK analysis or a real security assessment.</li></ul></div>`;showToast("Simulated app permission review complete.");return}
+      if(e.target.closest("#resetApp")){document.getElementById("appName").value="Quick Notes Demo";document.getElementById("packageName").value="example.demo.notes";document.querySelectorAll(".permission-check").forEach((x,i)=>x.checked=i===2||i===4);document.getElementById("appResult").innerHTML=`<div class="empty-result"><svg class="icon"><use href="#i-phone"/></svg><strong>Review permissions in context</strong><p>Click “Analyze demo app” for a simulated educational summary.</p></div>`;showToast("Example app reset.");return}
+      let answer=e.target.closest("[data-answer]");if(answer){if(answers[questionIndex]===null){answers[questionIndex]=Number(answer.dataset.answer);app.innerHTML=quizPage()}return}
+      if(e.target.closest("#prevQuestion")){if(questionIndex>0)questionIndex--;app.innerHTML=quizPage();return}
+      if(e.target.closest("#nextQuestion")){if(answers[questionIndex]===null){showToast("Choose an answer before continuing.");return}if(questionIndex<quizQuestions.length-1)questionIndex++;else quizFinished=true;app.innerHTML=quizPage();return}
+      if(e.target.closest("#restartQuiz")){questionIndex=0;answers=Array(quizQuestions.length).fill(null);quizFinished=false;app.innerHTML=quizPage();showToast("Quiz restarted. Good luck!");return}
+      let adminAction=e.target.closest("[data-admin-tab]");if(adminAction){adminTab=adminAction.dataset.adminTab;location.hash="#"+adminTab;return}
+      let toast=e.target.closest("[data-toast]");if(toast){showToast(toast.dataset.toast);return}
+    });
+    window.addEventListener("hashchange",render);
+    render();
+  </script>
+</body>
+</html>
+
