@@ -74,12 +74,13 @@ def analyze_app(name, package="", permissions=None, source="unknown"):
     aliases = {"sms":"sms", "contacts":"contacts", "microphone":"microphone", "location":"location"}
     for raw in permissions:
         p = raw.lower().replace("android.permission.", "").replace("-", "_").replace(" ", "_")
-        if p in aliases: normalized.add(aliases[p])
+        if p in aliases:
+            group = aliases[p]; normalized.add(group); score += 10
+            reasons.append(f"App requests {group} access that deserves review.")
         for group, names in ANDROID_PERMISSION_GROUPS.items():
-            if p in names: normalized.add(group)
-    for group in ("sms", "contacts", "microphone", "location", "accessibility", "overlay", "device admin", "install packages"):
-        if group in normalized:
-            score += 10; reasons.append(f"App requests {group} access that deserves review.")
+            if p in names:
+                normalized.add(group); score += 10
+                reasons.append(f"App requests {group} access that deserves review.")
     if {"sms", "accessibility", "overlay"}.issubset(normalized): score += 30; reasons.append("SMS, accessibility and overlay access appear together.")
     if source.lower() != "play_store": score += 25; reasons.append("Install source is not the Play Store.")
     unofficial = not package.lower().startswith(("com.sbi.", "in.sbi.", "com.hdfc.", "com.paytm.", "com.amazon."))
