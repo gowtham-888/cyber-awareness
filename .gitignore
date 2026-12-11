@@ -8,3 +8,8 @@ __pycache__/
 .repo-inspect/
 .phase5.html
 .phase8-readme.md
+.env
+backend/.env
+students.csv
+*firebase-adminsdk*.json
+*.json.key

@@ -1,12 +1,112 @@
 [
- {"q":"You receive an urgent bank message asking you to verify your account through a link. What should you do?","a":["Click the link before it expires","Reply with your account details","Open your bank's official app or type its address yourself","Forward it to friends"],"correct":2,"why":"Go directly to the official app or website. Urgency and unexpected links are common phishing tactics."},
- {"q":"Which is a strong warning sign that an email may be phishing?","a":["It addresses you by name","It asks you to act urgently and uses an unfamiliar link","It contains a company logo","It arrives during business hours"],"correct":1,"why":"Pressure to act quickly combined with an unfamiliar link is a common phishing warning sign."},
- {"q":"A caller claims you are under 'digital arrest' and must pay immediately. What is the safest response?","a":["Pay a small amount to resolve it","Stay on the video call","End contact and independently verify with authorities","Share your identity documents"],"correct":2,"why":"There is no legitimate 'digital arrest'. End the call and report the incident through official channels."},
- {"q":"A stranger on a video call says they are police and asks you to stay on camera. What should you do?","a":["Follow their instructions","Share your screen","End the call and contact the agency using an official number","Send a selfie for verification"],"correct":2,"why":"Government agencies do not conduct arrests over video calls. Verify any claim independently."},
- {"q":"Where should you download mobile applications?","a":["Links in unsolicited messages","Official app stores or the developer's verified website","Any site offering a free premium version","A file-sharing group"],"correct":1,"why":"Use official app stores and verify the developer before installing an app."},
- {"q":"A flashlight app requests access to your SMS and contacts. What is a sensible next step?","a":["Grant every permission","Consider whether those permissions are necessary; deny or uninstall if not","Share your PIN with the app","Ignore permissions"],"correct":1,"why":"Permissions should make sense for an app's purpose. Unnecessary access can expose personal information."},
- {"q":"You suspect a link is fake. How can you check it more safely?","a":["Open it in a private browser","Hover or inspect the address without opening, then visit the official site separately","Enter a fake password","Ask the sender to resend it"],"correct":1,"why":"Inspect the full address without opening it, and navigate to the organization through a trusted route."},
- {"q":"You have just lost money to an online scam in India. What should you do first?","a":["Delete all messages","Immediately call 1930 and contact your bank","Wait a few days","Post your bank details online"],"correct":1,"why":"Report financial cyber fraud promptly to helpline 1930 and alert your bank to help limit further loss."},
- {"q":"What is a one-time password (OTP) for?","a":["Sharing with a support caller","A temporary verification step that should remain private","Posting to a trusted group","Unlocking a prize"],"correct":1,"why":"Never disclose your OTP. Banks and legitimate support staff will not ask you to share it."},
- {"q":"An app's developer name looks slightly different from the well-known brand. What should you do?","a":["Install it and check later","Check the developer and reviews on the official store before installing","Give it all permissions","Download it from a message link"],"correct":1,"why":"Check the verified developer, reviews, and app details in the official store before installing."}
+  {
+    "q": "You receive an urgent bank message asking you to verify your account through a link. What should you do?",
+    "a": [
+      "Click the link before it expires",
+      "Reply with your account details",
+      "Open your bank's official app or type its address yourself",
+      "Forward it to friends"
+    ],
+    "correct": 2,
+    "why": "Go directly to the official app or website. Urgency and unexpected links are common phishing tactics."
+  },
+  {
+    "q": "Which is a strong warning sign that an email may be phishing?",
+    "a": [
+      "It addresses you by name",
+      "It asks you to act urgently and uses an unfamiliar link",
+      "It contains a company logo",
+      "It arrives during business hours"
+    ],
+    "correct": 1,
+    "why": "Pressure to act quickly combined with an unfamiliar link is a common phishing warning sign."
+  },
+  {
+    "q": "A caller claims you are under 'digital arrest' and must pay immediately. What is the safest response?",
+    "a": [
+      "Pay a small amount to resolve it",
+      "Stay on the video call",
+      "End contact and independently verify with authorities",
+      "Share your identity documents"
+    ],
+    "correct": 2,
+    "why": "There is no legitimate 'digital arrest'. End the call and report the incident through official channels."
+  },
+  {
+    "q": "A stranger on a video call says they are police and asks you to stay on camera. What should you do?",
+    "a": [
+      "Follow their instructions",
+      "Share your screen",
+      "End the call and contact the agency using an official number",
+      "Send a selfie for verification"
+    ],
+    "correct": 2,
+    "why": "Government agencies do not conduct arrests over video calls. Verify any claim independently."
+  },
+  {
+    "q": "Where should you download mobile applications?",
+    "a": [
+      "Links in unsolicited messages",
+      "Official app stores or the developer's verified website",
+      "Any site offering a free premium version",
+      "A file-sharing group"
+    ],
+    "correct": 1,
+    "why": "Use official app stores and verify the developer before installing an app."
+  },
+  {
+    "q": "A flashlight app requests access to your SMS and contacts. What is a sensible next step?",
+    "a": [
+      "Grant every permission",
+      "Consider whether those permissions are necessary; deny or uninstall if not",
+      "Share your PIN with the app",
+      "Ignore permissions"
+    ],
+    "correct": 1,
+    "why": "Permissions should make sense for an app's purpose. Unnecessary access can expose personal information."
+  },
+  {
+    "q": "You suspect a link is fake. How can you check it more safely?",
+    "a": [
+      "Open it in a private browser",
+      "Hover or inspect the address without opening, then visit the official site separately",
+      "Enter a fake password",
+      "Ask the sender to resend it"
+    ],
+    "correct": 1,
+    "why": "Inspect the full address without opening it, and navigate to the organization through a trusted route."
+  },
+  {
+    "q": "You have just lost money to an online scam in India. What should you do first?",
+    "a": [
+      "Delete all messages",
+      "Immediately call 1930 and contact your bank",
+      "Wait a few days",
+      "Post your bank details online"
+    ],
+    "correct": 1,
+    "why": "Report financial cyber fraud promptly to helpline 1930 and alert your bank to help limit further loss."
+  },
+  {
+    "q": "What is a one-time password (OTP) for?",
+    "a": [
+      "Sharing with a support caller",
+      "A temporary verification step that should remain private",
+      "Posting to a trusted group",
+      "Unlocking a prize"
+    ],
+    "correct": 1,
+    "why": "Never disclose your OTP. Banks and legitimate support staff will not ask you to share it."
+  },
+  {
+    "q": "An app's developer name looks slightly different from the well-known brand. What should you do?",
+    "a": [
+      "Install it and check later",
+      "Check the developer and reviews on the official store before installing",
+      "Give it all permissions",
+      "Download it from a message link"
+    ],
+    "correct": 1,
+    "why": "Check the verified developer, reviews, and app details in the official store before installing."
+  }
 ]

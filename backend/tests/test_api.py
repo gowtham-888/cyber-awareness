@@ -1,7 +1,8 @@
-import os, sys
+import os, sys, secrets
 from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
+from argon2 import PasswordHasher
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from main import app
 
@@ -34,9 +35,56 @@ def test_rate_limit(client):
     statuses = [client.post("/api/check/url", json={"text":"https://example.com"}).status_code for _ in range(31)]
     assert 429 in statuses
 
-def test_admin_requires_key(client, monkeypatch):
-    monkeypatch.delenv("ADMIN_API_KEY", raising=False)
+def test_admin_login_session_logout_and_quiz_crud(client, monkeypatch):
+    password = secrets.token_urlsafe(16)
+    password_hash = PasswordHasher().hash(password)
+    monkeypatch.setenv("ADMIN_PASSWORD_HASH", password_hash)
+    monkeypatch.setenv("COOKIE_SECURE", "false")
+
     payload = {"q":"Q?","a":["a","b","c","d"],"correct":0,"why":"because"}
-    assert client.post("/api/admin/quiz", json=payload).status_code == 503
-    monkeypatch.setenv("ADMIN_API_KEY", "expected")
-    assert client.post("/api/admin/quiz", json=payload, headers={"X-Admin-Key":"wrong"}).status_code == 401
+    assert client.get("/api/admin/session").status_code == 401
+    assert client.post("/api/admin/quiz", json=payload).status_code == 401
+
+    wrong = client.post("/api/admin/login", json={"password":secrets.token_urlsafe(16)})
+    assert wrong.status_code == 401
+    assert wrong.json()["detail"] == "Incorrect password"
+
+    login = client.post("/api/admin/login", json={"password":password})
+    assert login.status_code == 200
+    csrf = login.json()["csrfToken"]
+    headers = {"X-CSRF-Token": csrf}
+
+    assert client.get("/api/admin/session").status_code == 200
+    assert client.post("/api/admin/quiz", json=payload).status_code == 403
+    assert client.post("/api/admin/quiz", json=payload, headers=headers).status_code == 200
+    assert len(client.get("/api/quiz").json()) == 11
+    assert client.put("/api/admin/quiz/10", json={"q":"Edited?","a":["a","b","c","d"],"correct":1,"why":"edited"}, headers=headers).status_code == 200
+    assert client.get("/api/quiz").json()[10]["q"] == "Edited?"
+    assert client.delete("/api/admin/quiz/10", headers=headers).status_code == 200
+
+    assert client.post("/api/admin/logout", headers=headers).status_code == 200
+    assert client.get("/api/admin/session").status_code == 401
+
+
+def test_admin_topic_crud(client, monkeypatch):
+    password = secrets.token_urlsafe(16)
+    monkeypatch.setenv("ADMIN_PASSWORD_HASH", PasswordHasher().hash(password))
+    monkeypatch.setenv("COOKIE_SECURE", "false")
+    login = client.post("/api/admin/login", json={"password":password})
+    csrf = login.json()["csrfToken"]
+    headers = {"X-CSRF-Token": csrf}
+    payload = {"label":"Test article","icon":"book","color":"blue","title":"Test title","lead":"Lead","what":"What","signs":["Sign"],"example":"Example","protect":["Protect"]}
+
+    assert client.post("/api/admin/topics/test", json=payload, headers=headers).status_code == 200
+    assert "test" in client.get("/api/topics").json()
+    assert client.put("/api/admin/topics/test", json={**payload,"title":"Updated"}, headers=headers).status_code == 200
+    assert client.delete("/api/admin/topics/test", headers=headers).status_code == 200
+
+
+def test_admin_repeated_attempt_lockout(client, monkeypatch):
+    password = secrets.token_urlsafe(16)
+    monkeypatch.setenv("ADMIN_PASSWORD_HASH", PasswordHasher().hash(password))
+    monkeypatch.setenv("COOKIE_SECURE", "false")
+    statuses = [client.post("/api/admin/login", json={"password":secrets.token_urlsafe(16)}).status_code for _ in range(6)]
+    assert 401 in statuses
+    assert 429 in statuses
