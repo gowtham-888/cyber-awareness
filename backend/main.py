@@ -281,3 +281,8 @@ def delete_topic(key: str, request: Request):
     write_json("topics.json", data)
     TOPICS = data
     return {"ok": True}
+
+from fastapi.staticfiles import StaticFiles
+
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
